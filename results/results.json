@@ -1,0 +1,232 @@
+{
+ "primary_metric": "held_out_selective_precision",
+ "direction": "max",
+ "metric_labels": {
+  "held_out_selective_precision": "Précision des réponses acceptées (%)",
+  "coverage_at_target_precision": "Couverture au seuil (%)",
+  "expected_calibration_error": "ECE (%)",
+  "accuracy": "Précision brute (%)",
+  "macro_f1": "Macro-F1 (%)",
+  "scenario_accuracy": "Précision au niveau scénario (%)",
+  "accuracy_drop_vs_english": "Écart de précision fr − en (points)",
+  "confidence_drop_vs_english": "Écart de confiance fr − en (points)",
+  "calibration_gap": "Gap : écart de confiance − écart de précision (points)",
+  "precision_at_english_threshold": "Précision fr au seuil anglais (%)"
+ },
+ "dataset": {
+  "name": "mteb/amazon_massive_intent",
+  "config": "en+fr",
+  "split": "test",
+  "n_examples": 2974
+ },
+ "approaches": [
+  {
+   "name": "CamemBERT-fr, recalé fr (référence)",
+   "role": "reference",
+   "metrics": {
+    "held_out_selective_precision": 95.92391304347827,
+    "coverage_at_target_precision": 37.121721587088096,
+    "expected_calibration_error": 8.46107547906075,
+    "accuracy": 80.90114324142569,
+    "macro_f1": 63.84314104074355,
+    "scenario_accuracy": 90.1815736381977,
+    "accuracy_drop_vs_english": null,
+    "confidence_drop_vs_english": null,
+    "calibration_gap": null,
+    "precision_at_english_threshold": null
+   },
+   "ci95": {
+    "held_out_selective_precision": [
+     94.76061427280939,
+     97.05093833780161
+    ],
+    "coverage_at_target_precision": [
+     35.474108944182916,
+     38.80295897780767
+    ],
+    "expected_calibration_error": [
+     7.285047445268381,
+     9.819125554949627
+    ],
+    "accuracy": [
+     79.48890383322124,
+     82.27975790181573
+    ],
+    "macro_f1": [
+     62.483195655979905,
+     65.96247402440649
+    ],
+    "scenario_accuracy": [
+     89.17283120376597,
+     91.19031607262946
+    ]
+   },
+   "latency_ms": {
+    "p50": 10.24,
+    "p95": 11.55,
+    "n": 200.0
+   },
+   "notes": "almanach/camembert-base ; T=0.610, seuil=0.9766 réglés sur 500 items fr ; cible 95 % atteinte au recalage=True (sinon repli : meilleure précision, ≥ 5 % acceptés) ; max_length=32 ; test apparié=True ; éligible=True ; empreinte du test 67531600a4c38a66"
+  },
+  {
+   "name": "XLM-R-en, seuil anglais transféré",
+   "role": "new",
+   "metrics": {
+    "held_out_selective_precision": 91.35360763267741,
+    "coverage_at_target_precision": 56.38870208473436,
+    "expected_calibration_error": 5.724633367833628,
+    "accuracy": 76.96704774714189,
+    "macro_f1": 62.33137885083907,
+    "scenario_accuracy": 85.44048419636853,
+    "precision_at_english_threshold": 91.35360763267741,
+    "accuracy_drop_vs_english": -7.061197041022194,
+    "confidence_drop_vs_english": -3.2942652702331543,
+    "calibration_gap": 3.7669317707890393
+   },
+   "ci95": {
+    "held_out_selective_precision": [
+     90.00609384521633,
+     92.67707082833134
+    ],
+    "coverage_at_target_precision": [
+     54.57296570275722,
+     58.13718897108272
+    ],
+    "expected_calibration_error": [
+     4.826993792347241,
+     7.357774320150592
+    ],
+    "accuracy": [
+     75.3866845998655,
+     78.5137861466039
+    ],
+    "macro_f1": [
+     60.845919194775554,
+     64.64438738548533
+    ],
+    "scenario_accuracy": [
+     84.16274377942166,
+     86.68459986550101
+    ],
+    "precision_at_english_threshold": [
+     90.00609384521633,
+     92.67707082833134
+    ],
+    "accuracy_drop_vs_english": [
+     -8.238063214525893,
+     -5.884330867518495
+    ],
+    "confidence_drop_vs_english": [
+     -3.847748041152954,
+     -2.7079105377197266
+    ],
+    "calibration_gap": [
+     2.605318674403067,
+     4.93935805563166
+    ]
+   },
+   "latency_ms": {
+    "p50": 10.39,
+    "p95": 11.94,
+    "n": 200.0
+   },
+   "notes": "FacebookAI/xlm-roberta-base ; T=0.772, seuil=0.8996 réglés sur 500 items en ; cible 95 % atteinte au recalage=True (sinon repli : meilleure précision, ≥ 5 % acceptés) ; max_length=32 ; test apparié=True ; éligible=True ; empreinte du test 67531600a4c38a66"
+  },
+  {
+   "name": "XLM-R-en, recalé fr (500 items)",
+   "role": "new",
+   "metrics": {
+    "held_out_selective_precision": 92.0752182672935,
+    "coverage_at_target_precision": 50.067249495628786,
+    "expected_calibration_error": 3.3959528470127562,
+    "accuracy": 76.96704774714189,
+    "macro_f1": 62.33137885083907,
+    "scenario_accuracy": 85.44048419636853,
+    "precision_at_english_threshold": 91.35360763267741,
+    "accuracy_drop_vs_english": -7.061197041022194,
+    "confidence_drop_vs_english": -3.2942652702331543,
+    "calibration_gap": 3.7669317707890393
+   },
+   "ci95": {
+    "held_out_selective_precision": [
+     90.64602960969044,
+     93.37016574585635
+    ],
+    "coverage_at_target_precision": [
+     48.28513786146604,
+     51.88298587760591
+    ],
+    "expected_calibration_error": [
+     2.9307595839336877,
+     5.175844068365282
+    ],
+    "accuracy": [
+     75.3866845998655,
+     78.5137861466039
+    ],
+    "macro_f1": [
+     60.845919194775554,
+     64.64438738548533
+    ],
+    "scenario_accuracy": [
+     84.16274377942166,
+     86.68459986550101
+    ],
+    "precision_at_english_threshold": [
+     90.00609384521633,
+     92.67707082833134
+    ],
+    "accuracy_drop_vs_english": [
+     -8.238063214525893,
+     -5.884330867518495
+    ],
+    "confidence_drop_vs_english": [
+     -3.847748041152954,
+     -2.7079105377197266
+    ],
+    "calibration_gap": [
+     2.605318674403067,
+     4.93935805563166
+    ]
+   },
+   "latency_ms": {
+    "p50": 10.39,
+    "p95": 11.94,
+    "n": 200.0
+   },
+   "notes": "FacebookAI/xlm-roberta-base ; T=0.846, seuil=0.8943 réglés sur 500 items fr ; cible 95 % atteinte au recalage=True (sinon repli : meilleure précision, ≥ 5 % acceptés) ; max_length=32 ; test apparié=True ; éligible=True ; empreinte du test 67531600a4c38a66"
+  }
+ ],
+ "phase": "public",
+ "scale": "full",
+ "seed": 42,
+ "date": "2026-11-27T02:44:15+00:00",
+ "environment": {
+  "python": "3.13.16",
+  "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": 2,
+  "ram_gb": 12.7,
+  "device": "cuda",
+  "gpu": {
+   "name": "Tesla T4",
+   "memory_gb": 14.6
+  },
+  "scale": "full",
+  "versions": {
+   "torch": "2.14.1+cu130",
+   "transformers": "5.22.1",
+   "datasets": "4.8.5",
+   "sentence-transformers": "5.7.0",
+   "scikit-learn": "1.6.1",
+   "numpy": "2.4.6",
+   "pandas": "2.2.3",
+   "openai": "2.54.0",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}

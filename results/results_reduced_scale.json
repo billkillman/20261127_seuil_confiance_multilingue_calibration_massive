@@ -1,0 +1,229 @@
+{
+ "primary_metric": "held_out_selective_precision",
+ "direction": "max",
+ "metric_labels": {
+  "held_out_selective_precision": "Précision des réponses acceptées (%)",
+  "coverage_at_target_precision": "Couverture au seuil (%)",
+  "expected_calibration_error": "ECE (%)",
+  "accuracy": "Précision brute (%)",
+  "macro_f1": "Macro-F1 (%)",
+  "scenario_accuracy": "Précision au niveau scénario (%)",
+  "accuracy_drop_vs_english": "Écart de précision fr − en (points)",
+  "confidence_drop_vs_english": "Écart de confiance fr − en (points)",
+  "calibration_gap": "Gap : écart de confiance − écart de précision (points)",
+  "precision_at_english_threshold": "Précision fr au seuil anglais (%)"
+ },
+ "dataset": {
+  "name": "mteb/amazon_massive_intent",
+  "config": "en+fr",
+  "split": "test",
+  "n_examples": 300
+ },
+ "approaches": [
+  {
+   "name": "CamemBERT-fr, recalé fr (référence)",
+   "role": "reference",
+   "metrics": {
+    "held_out_selective_precision": 90.0,
+    "coverage_at_target_precision": 6.666666666666667,
+    "expected_calibration_error": 6.308007609099151,
+    "accuracy": 52.0,
+    "macro_f1": 44.6987416815094,
+    "scenario_accuracy": 76.0,
+    "accuracy_drop_vs_english": null,
+    "confidence_drop_vs_english": null,
+    "calibration_gap": null,
+    "precision_at_english_threshold": null
+   },
+   "ci95": {
+    "held_out_selective_precision": [
+     74.07407407407408,
+     100.0
+    ],
+    "coverage_at_target_precision": [
+     4.0,
+     9.666666666666666
+    ],
+    "expected_calibration_error": [
+     5.8867191920677815,
+     12.86896552393834
+    ],
+    "accuracy": [
+     45.666666666666664,
+     57.666666666666664
+    ],
+    "macro_f1": [
+     37.641734452500266,
+     49.509098936081905
+    ],
+    "scenario_accuracy": [
+     70.33333333333334,
+     81.0
+    ]
+   },
+   "latency_ms": {
+    "p50": 33.13,
+    "p95": 44.45,
+    "n": 20.0
+   },
+   "notes": "almanach/camembert-base ; T=0.059, seuil=0.9487 réglés sur 150 items fr ; cible 95 % atteinte au recalage=False (sinon repli : meilleure précision, ≥ 5 % acceptés) ; max_length=32 ; test apparié=True ; éligible=True ; empreinte du test aa0bd6f6eaa1d71e"
+  },
+  {
+   "name": "XLM-R-en, seuil anglais transféré",
+   "role": "new",
+   "metrics": {
+    "held_out_selective_precision": 50.0,
+    "coverage_at_target_precision": 0.6666666666666667,
+    "expected_calibration_error": 13.008813962340355,
+    "accuracy": 21.666666666666668,
+    "macro_f1": 11.125228452642437,
+    "scenario_accuracy": 37.666666666666664,
+    "precision_at_english_threshold": 50.0,
+    "accuracy_drop_vs_english": -3.0,
+    "confidence_drop_vs_english": 0.14556050300598145,
+    "calibration_gap": 3.1455605030059814
+   },
+   "ci95": {
+    "held_out_selective_precision": [
+     0.0,
+     100.0
+    ],
+    "coverage_at_target_precision": [
+     0.0,
+     1.6666666666666667
+    ],
+    "expected_calibration_error": [
+     10.329767631987732,
+     18.372776677211128
+    ],
+    "accuracy": [
+     17.0,
+     26.666666666666668
+    ],
+    "macro_f1": [
+     7.792794321693873,
+     14.23636223025343
+    ],
+    "scenario_accuracy": [
+     32.0,
+     43.333333333333336
+    ],
+    "precision_at_english_threshold": [
+     0.0,
+     100.0
+    ],
+    "accuracy_drop_vs_english": [
+     -6.333333333333332,
+     0.0
+    ],
+    "confidence_drop_vs_english": [
+     -1.3679608702659607,
+     1.6444295644760132
+    ],
+    "calibration_gap": [
+     -0.2249363263448073,
+     6.906876583894094
+    ]
+   },
+   "latency_ms": {
+    "p50": 32.68,
+    "p95": 41.68,
+    "n": 20.0
+   },
+   "notes": "FacebookAI/xlm-roberta-base ; T=0.237, seuil=0.8274 réglés sur 150 items en ; cible 95 % atteinte au recalage=True (sinon repli : meilleure précision, ≥ 5 % acceptés) ; max_length=32 ; test apparié=True ; éligible=True ; empreinte du test aa0bd6f6eaa1d71e"
+  },
+  {
+   "name": "XLM-R-en, recalé fr (150 items)",
+   "role": "new",
+   "metrics": {
+    "held_out_selective_precision": 39.473684210526315,
+    "coverage_at_target_precision": 12.666666666666668,
+    "expected_calibration_error": 13.1227257065475,
+    "accuracy": 21.666666666666668,
+    "macro_f1": 11.125228452642437,
+    "scenario_accuracy": 37.666666666666664,
+    "precision_at_english_threshold": 50.0,
+    "accuracy_drop_vs_english": -3.0,
+    "confidence_drop_vs_english": 0.14556050300598145,
+    "calibration_gap": 3.1455605030059814
+   },
+   "ci95": {
+    "held_out_selective_precision": [
+     24.137931034482758,
+     55.55555555555556
+    ],
+    "coverage_at_target_precision": [
+     9.0,
+     16.666666666666664
+    ],
+    "expected_calibration_error": [
+     9.91436145702998,
+     18.26836360494296
+    ],
+    "accuracy": [
+     17.0,
+     26.666666666666668
+    ],
+    "macro_f1": [
+     7.792794321693873,
+     14.23636223025343
+    ],
+    "scenario_accuracy": [
+     32.0,
+     43.333333333333336
+    ],
+    "precision_at_english_threshold": [
+     0.0,
+     100.0
+    ],
+    "accuracy_drop_vs_english": [
+     -6.333333333333332,
+     0.0
+    ],
+    "confidence_drop_vs_english": [
+     -1.3679608702659607,
+     1.6444295644760132
+    ],
+    "calibration_gap": [
+     -0.2249363263448073,
+     6.906876583894094
+    ]
+   },
+   "latency_ms": {
+    "p50": 32.68,
+    "p95": 41.68,
+    "n": 20.0
+   },
+   "notes": "FacebookAI/xlm-roberta-base ; T=0.252, seuil=0.4651 réglés sur 150 items fr ; cible 95 % atteinte au recalage=False (sinon repli : meilleure précision, ≥ 5 % acceptés) ; max_length=32 ; test apparié=True ; éligible=True ; empreinte du test aa0bd6f6eaa1d71e"
+  }
+ ],
+ "phase": "public",
+ "scale": "reduced",
+ "seed": 42,
+ "date": "2026-11-27T02:32:10+00:00",
+ "environment": {
+  "python": "3.12.16",
+  "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.41",
+  "cpu": 4,
+  "ram_gb": 15.6,
+  "device": "cpu",
+  "gpu": null,
+  "scale": "reduced",
+  "versions": {
+   "torch": "2.15.0+cpu",
+   "transformers": "5.24.1",
+   "datasets": "5.2.0",
+   "sentence-transformers": "6.3.0",
+   "scikit-learn": "1.9.1",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "openai": "3.60.0",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
